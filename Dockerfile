@@ -12,7 +12,7 @@ RUN dotnet restore GraphMcp.slnx --locked-mode
 COPY tests/ tests/
 RUN dotnet test --solution GraphMcp.slnx --no-restore -c Release
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.12-noble-chiseled-extra@sha256:00e0ad6a7ef8c0c1391b87f05c7ac757a15740455688f2bfcd146a3f4b987efd AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16-noble-chiseled-extra@sha256:ec3eec864c197dc642d95cb0c5439cf4c8b8b2d12a1de3d93438580f3dace63e AS runtime
 WORKDIR /app
 COPY --from=build /out/ ./
 USER 1654:1654
